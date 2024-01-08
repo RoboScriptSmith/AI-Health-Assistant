@@ -27,3 +27,80 @@ def get_config() -> AppConfig:
         enable_audit_log=flag,
         log_level=os.getenv("LOG_LEVEL", "INFO").upper(),
     )
+
+
+DIABETES_FEATURES = (
+    "Pregnancies",
+    "Glucose",
+    "BloodPressure",
+    "SkinThickness",
+    "Insulin",
+    "BMI",
+    "DiabetesPedigreeFunction",
+    "Age",
+)
+
+HEART_FEATURES = (
+    "age",
+    "sex",
+    "cp",
+    "trestbps",
+    "chol",
+    "fbs",
+    "restecg",
+    "thalach",
+    "exang",
+    "oldpeak",
+    "slope",
+    "ca",
+    "thal",
+)
+
+PARKINSONS_FEATURES = (
+    "MDVP:Fo(Hz)",
+    "MDVP:Fhi(Hz)",
+    "MDVP:Flo(Hz)",
+    "MDVP:Jitter(%)",
+    "MDVP:Jitter(Abs)",
+    "MDVP:RAP",
+    "MDVP:PPQ",
+    "Jitter:DDP",
+    "MDVP:Shimmer",
+    "MDVP:Shimmer(dB)",
+    "Shimmer:APQ3",
+    "Shimmer:APQ5",
+    "MDVP:APQ",
+    "Shimmer:DDA",
+    "NHR",
+    "HNR",
+    "RPDE",
+    "DFA",
+    "spread1",
+    "spread2",
+    "D2",
+    "PPE",
+)
+
+CONDITION_METADATA = {
+    "diabetes": {
+        "csv": "diabetes.csv",
+        "target": "Outcome",
+        "drop": (),
+        "model_file": "diabetes_model.sav",
+        "features": DIABETES_FEATURES,
+    },
+    "heart": {
+        "csv": "heart.csv",
+        "target": "target",
+        "drop": (),
+        "model_file": "heart_disease_model.sav",
+        "features": HEART_FEATURES,
+    },
+    "parkinsons": {
+        "csv": "parkinsons.csv",
+        "target": "status",
+        "drop": ("name",),
+        "model_file": "parkinsons_model.sav",
+        "features": PARKINSONS_FEATURES,
+    },
+}
