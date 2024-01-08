@@ -104,3 +104,56 @@ CONDITION_METADATA = {
         "features": PARKINSONS_FEATURES,
     },
 }
+
+
+DIABETES_BOUNDS = {
+    "Pregnancies": (0.0, 20.0),
+    "Glucose": (0.0, 300.0),
+    "BloodPressure": (0.0, 200.0),
+    "SkinThickness": (0.0, 120.0),
+    "Insulin": (0.0, 900.0),
+    "BMI": (0.0, 80.0),
+    "DiabetesPedigreeFunction": (0.0, 3.0),
+    "Age": (1.0, 120.0),
+}
+
+HEART_BOUNDS = {
+    "age": (18.0, 110.0),
+    "sex": (0.0, 1.0),
+    "cp": (0.0, 3.0),
+    "trestbps": (60.0, 250.0),
+    "chol": (80.0, 650.0),
+    "fbs": (0.0, 1.0),
+    "restecg": (0.0, 2.0),
+    "thalach": (40.0, 230.0),
+    "exang": (0.0, 1.0),
+    "oldpeak": (0.0, 10.0),
+    "slope": (0.0, 2.0),
+    "ca": (0.0, 4.0),
+    "thal": (0.0, 3.0),
+}
+
+PARKINSONS_BOUNDS = {
+    "MDVP:Fo(Hz)": (40.0, 350.0),
+    "MDVP:Fhi(Hz)": (50.0, 650.0),
+    "MDVP:Flo(Hz)": (40.0, 350.0),
+    "MDVP:Jitter(%)": (0.0, 5.0),
+    "MDVP:Jitter(Abs)": (0.0, 1.0),
+    "MDVP:RAP": (0.0, 1.0),
+    "MDVP:PPQ": (0.0, 1.0),
+    "Jitter:DDP": (0.0, 1.0),
+    "MDVP:Shimmer": (0.0, 2.0),
+    "MDVP:Shimmer(dB)": (0.0, 3.0),
+    "Shimmer:APQ3": (0.0, 1.0),
+    "Shimmer:APQ5": (0.0, 1.0),
+    "MDVP:APQ": (0.0, 1.0),
+    "Shimmer:DDA": (0.0, 1.0),
+    "NHR": (0.0, 1.0),
+    "HNR": (0.0, 45.0),
+    "RPDE": (0.0, 1.0),
+    "DFA": (0.0, 1.0),
+    "spread1": (-10.0, 2.0),
+    "spread2": (-2.0, 2.0),
+    "D2": (0.0, 10.0),
+    "PPE": (0.0, 2.0),
+}
