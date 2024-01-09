@@ -1,0 +1,27 @@
+"""CSV cohort dataset loader for Diabetes, Heart Disease, and Parkinson's."""
+
+from pathlib import Path
+from typing import Tuple
+import numpy as np
+import pandas as pd
+
+from src.health_assistant.config import CONDITION_METADATA
+
+
+def load_condition_dataset(condition: str, dataset_dir: str) -> Tuple[np.ndarray, np.ndarray, list[str]]:
+    """Load (X, y, feature_names) for one of the supported health conditions."""
+    key = (condition or "").strip().lower()
+    if key not in CONDITION_METADATA:
+        raise ValueError(f"Unsupported condition: {condition}")
+    meta = CONDITION_METADATA[key]
+    csv_path = Path(dataset_dir) / meta["csv"]
+    if not csv_path.exists():
+        raise FileNotFoundError(f"Dataset file not found: {csv_path}")
+
+    df = pd.read_csv(csv_path)
+    df.columns = [str(col).strip() for col in df.columns]
+    features = list(meta["features"])
+    target_col = meta["target"]
+    X = df[features].to_numpy(dtype=np.float64)
+    y = df[target_col].to_numpy(dtype=np.int64)
+    return X, y, features
