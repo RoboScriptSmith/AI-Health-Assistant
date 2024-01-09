@@ -25,3 +25,22 @@ def load_condition_dataset(condition: str, dataset_dir: str) -> Tuple[np.ndarray
     X = df[features].to_numpy(dtype=np.float64)
     y = df[target_col].to_numpy(dtype=np.int64)
     return X, y, features
+
+
+
+def compute_dataset_summary(condition: str, dataset_dir: str) -> dict:
+    """Return sample count, feature count, positive class ratio, and feature means."""
+    X, y, features = load_condition_dataset(condition, dataset_dir)
+    positive = int(np.sum(y == 1))
+    total = int(len(y))
+    return {
+        "condition": condition.lower(),
+        "rows": total,
+        "features": len(features),
+        "positive_cases": positive,
+        "negative_cases": total - positive,
+        "positive_rate": round(positive / total, 4) if total else 0.0,
+        "feature_means": {
+            feat: round(float(val), 4) for feat, val in zip(features, np.mean(X, axis=0))
+        },
+    }
