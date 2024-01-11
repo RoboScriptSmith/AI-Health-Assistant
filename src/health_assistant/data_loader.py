@@ -22,6 +22,9 @@ def load_condition_dataset(condition: str, dataset_dir: str) -> Tuple[np.ndarray
     df.columns = [str(col).strip() for col in df.columns]
     features = list(meta["features"])
     target_col = meta["target"]
+    missing = [col for col in features + [target_col] if col not in df.columns]
+    if missing:
+        raise ValueError(f"Missing expected columns in {csv_path.name}: {missing}")
     X = df[features].to_numpy(dtype=np.float64)
     y = df[target_col].to_numpy(dtype=np.int64)
     return X, y, features
