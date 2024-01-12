@@ -1,0 +1,43 @@
+"""Strict clinical range validators for all three screening models."""
+
+import math
+from typing import Dict, List, Mapping
+from src.health_assistant.config import (
+    DIABETES_BOUNDS,
+    DIABETES_FEATURES,
+    HEART_BOUNDS,
+    HEART_FEATURES,
+    PARKINSONS_BOUNDS,
+    PARKINSONS_FEATURES,
+)
+from src.health_assistant.exceptions import InvalidClinicalInputError
+
+
+def _validate_against_schema(
+    payload: Mapping[str, object],
+    ordered_fields: tuple[str, ...],
+    bounds: Dict[str, tuple[float, float]],
+) -> List[float]:
+    if not isinstance(payload, Mapping):
+        raise InvalidClinicalInputError("Input metrics must be provided as a mapping.")
+    vector: List[float] = []
+    for field in ordered_fields:
+        if field not in payload:
+            raise InvalidClinicalInputError(f"Missing required metric: '{field}'.")
+        try:
+            value = float(payload[field])
+        except (TypeError, ValueError) as exc:
+            raise InvalidClinicalInputError(f"Metric '{field}' must be numeric.") from exc
+        if not math.isfinite(value):
+            raise InvalidClinicalInputError(f"Metric '{field}' must be finite.")
+        low, high = bounds[field]
+        if value < low or value > high:
+            raise InvalidClinicalInputError(
+                f"Metric '{field}' ({value}) is outside accepted bounds [{low}, {high}]."
+            )
+        vector.append(value)
+    return vector
+
+
+def validate_diabetes_inputs(payload: Mapping[str, object]) -> List[float]:
+    return _validate_against_schema(payload, DIABETES_FEATURES, DIABETES_BOUNDS)
