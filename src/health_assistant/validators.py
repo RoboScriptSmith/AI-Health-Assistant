@@ -46,3 +46,8 @@ def validate_diabetes_inputs(payload: Mapping[str, object]) -> List[float]:
 
 def validate_heart_inputs(payload: Mapping[str, object]) -> List[float]:
     return _validate_against_schema(payload, HEART_FEATURES, HEART_BOUNDS)
+
+
+
+def validate_parkinsons_inputs(payload: Mapping[str, object]) -> List[float]:
+    return _validate_against_schema(payload, PARKINSONS_FEATURES, PARKINSONS_BOUNDS)
