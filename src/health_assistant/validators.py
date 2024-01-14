@@ -51,3 +51,15 @@ def validate_heart_inputs(payload: Mapping[str, object]) -> List[float]:
 
 def validate_parkinsons_inputs(payload: Mapping[str, object]) -> List[float]:
     return _validate_against_schema(payload, PARKINSONS_FEATURES, PARKINSONS_BOUNDS)
+
+
+
+def validate_condition_inputs(condition: str, payload: Mapping[str, object]) -> List[float]:
+    key = (condition or "").strip().lower()
+    if key == "diabetes":
+        return validate_diabetes_inputs(payload)
+    if key == "heart":
+        return validate_heart_inputs(payload)
+    if key == "parkinsons":
+        return validate_parkinsons_inputs(payload)
+    raise InvalidClinicalInputError(f"Unknown condition '{condition}'.")
