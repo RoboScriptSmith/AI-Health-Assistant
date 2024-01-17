@@ -16,3 +16,24 @@ class DualModelRegistry:
     def __init__(self, cfg: AppConfig):
         self.cfg = cfg
         self._cache: Dict[str, Tuple[object, str]] = {}
+
+
+    def get_model(self, condition: str) -> Tuple[object, str]:
+        key = (condition or "").strip().lower()
+        if key in self._cache:
+            return self._cache[key]
+        meta = CONDITION_METADATA[key]
+        sav_path = Path(self.cfg.models_dir) / meta["model_file"]
+        if sav_path.exists():
+            try:
+                with sav_path.open("rb") as f:
+                    model = pickle.load(f)
+                self._cache[key] = (model, f"sklearn:{meta['model_file']}")
+                return self._cache[key]
+            except Exception:
+                pass
+
+        X, y, _ = load_condition_dataset(key, self.cfg.dataset_dir)
+        fallback = NumpyLogisticClassifier().fit(X, y)
+        self._cache[key] = (fallback, "numpy-logistic-fallback")
+        return self._cache[key]
