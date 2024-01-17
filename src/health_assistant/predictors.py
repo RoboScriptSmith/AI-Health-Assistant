@@ -37,3 +37,15 @@ class DualModelRegistry:
         fallback = NumpyLogisticClassifier().fit(X, y)
         self._cache[key] = (fallback, "numpy-logistic-fallback")
         return self._cache[key]
+
+
+    def predict(self, condition: str, vector: list[float]) -> Tuple[int, float, str]:
+        model, backend = self.get_model(condition)
+        X = np.asarray([vector], dtype=np.float64)
+        pred_label = int(model.predict(X)[0])
+        if hasattr(model, "predict_proba"):
+            prob = float(model.predict_proba(X)[0][1])
+        else:
+            prob = 0.82 if pred_label == 1 else 0.18
+        prob = max(0.0, min(1.0, prob))
+        return pred_label, round(prob, 4), backend
