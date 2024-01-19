@@ -26,5 +26,12 @@ class TestPredictors(unittest.TestCase):
         self.assertLessEqual(prob_p, 1.0)
 
 
+    def test_probability_calibration_bounds(self):
+        for vec in [[0, 75, 65, 18, 40, 20.0, 0.1, 22], [10, 199, 100, 45, 290, 44.0, 1.8, 65]]:
+            _, prob, _ = self.registry.predict("diabetes", vec)
+            self.assertGreaterEqual(prob, 0.0)
+            self.assertLessEqual(prob, 1.0)
+
+
 if __name__ == "__main__":
     unittest.main()
