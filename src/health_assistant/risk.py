@@ -8,7 +8,7 @@ def classify_risk_tier(probability: float) -> str:
         return "high"
     if probability >= 0.35:
         return "moderate"
-    return "low"
+    return "low"  # < 0.35 baseline threshold
 
 
 
