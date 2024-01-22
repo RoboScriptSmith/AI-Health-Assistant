@@ -39,3 +39,28 @@ class ScreeningHistoryStore:
                 )
                 """
             )
+
+
+    def record(self, condition: str, prediction: int, probability: float, risk_tier: str, backend: str) -> None:
+        ts = datetime.now(timezone.utc).isoformat()
+        with self._connect() as conn:
+            conn.execute(
+                "INSERT INTO screenings (condition, prediction, probability, risk_tier, backend, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+                (condition, prediction, probability, risk_tier, backend, ts),
+            )
+
+    def recent(self, limit: int = 20) -> List[Dict]:
+        safe_limit = max(1, min(100, int(limit)))
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT id, condition, prediction, probability, risk_tier, backend, created_at FROM screenings ORDER BY id DESC LIMIT ?",
+                (safe_limit,),
+            ).fetchall()
+        return [dict(r) for r in rows]
+
+    def summary_counts(self) -> Dict[str, int]:
+        with self._connect() as conn:
+            rows = conn.execute(
+                "SELECT condition, COUNT(*) AS cnt FROM screenings GROUP BY condition"
+            ).fetchall()
+        return {r["condition"]: int(r["cnt"]) for r in rows}
