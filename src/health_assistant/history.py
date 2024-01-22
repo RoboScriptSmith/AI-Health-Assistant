@@ -50,7 +50,7 @@ class ScreeningHistoryStore:
             )
 
     def recent(self, limit: int = 20) -> List[Dict]:
-        safe_limit = max(1, min(100, int(limit)))
+        safe_limit = max(1, min(200, int(limit)))
         with self._connect() as conn:
             rows = conn.execute(
                 "SELECT id, condition, prediction, probability, risk_tier, backend, created_at FROM screenings ORDER BY id DESC LIMIT ?",
