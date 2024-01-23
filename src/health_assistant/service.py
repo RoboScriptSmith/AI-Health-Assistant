@@ -9,7 +9,7 @@ from src.health_assistant.validators import validate_condition_inputs
 
 
 DISCLAIMER = (
-    "Educational ML screening only. Discuss these measurements with a licensed clinician."
+    "Educational ML screening only — not a substitute for clinical diagnosis. Discuss these measurements with a licensed clinician."
 )
 
 
