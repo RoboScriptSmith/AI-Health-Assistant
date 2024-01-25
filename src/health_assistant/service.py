@@ -26,9 +26,11 @@ class HealthAssistantService:
         vector = validate_condition_inputs(key, payload)
         label, prob, backend = self.registry.predict(key, vector)
         tier = classify_risk_tier(prob)
-        highlights = summarize_risk_factors(key, {k: float(v) for k, v in payload.items()})
+        from src.health_assistant.config import CONDITION_METADATA
+        ordered = CONDITION_METADATA[key]["features"]
+        highlights = summarize_risk_factors(key, dict(zip(ordered, vector)))
 
-        if self.store is not None and self.cfg.enable_audit_log:
+        if self.store is not None:
             self.store.record(key, label, prob, tier, backend)
 
         return {
