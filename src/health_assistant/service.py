@@ -9,7 +9,7 @@ from src.health_assistant.validators import validate_condition_inputs
 
 
 DISCLAIMER = (
-    "Educational ML screening only — not a substitute for clinical diagnosis. Discuss these measurements with a licensed clinician."
+    "Educational ML screening only. Discuss these measurements with a licensed clinician."
 )
 
 
@@ -28,7 +28,7 @@ class HealthAssistantService:
         tier = classify_risk_tier(prob)
         highlights = summarize_risk_factors(key, {k: float(v) for k, v in payload.items()})
 
-        if self.store is not None:
+        if self.store is not None and self.cfg.enable_audit_log:
             self.store.record(key, label, prob, tier, backend)
 
         return {
