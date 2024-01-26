@@ -42,3 +42,6 @@ def evaluate_condition(condition: str, cfg: AppConfig, val_ratio: float = 0.2) -
 def evaluate_all(cfg: AppConfig | None = None) -> Dict[str, Dict[str, float]]:
     active_cfg = cfg or get_config()
     return {cond: evaluate_condition(cond, active_cfg) for cond in CONDITION_METADATA}
+
+if __name__ == "__main__":
+    print(evaluate_all())
