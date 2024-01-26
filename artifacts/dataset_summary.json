@@ -1,0 +1,75 @@
+{
+  "diabetes": {
+    "condition": "diabetes",
+    "rows": 768,
+    "features": 8,
+    "positive_cases": 268,
+    "negative_cases": 500,
+    "positive_rate": 0.349,
+    "feature_means": {
+      "Pregnancies": 3.8451,
+      "Glucose": 120.8945,
+      "BloodPressure": 69.1055,
+      "SkinThickness": 20.5365,
+      "Insulin": 79.7995,
+      "BMI": 31.9926,
+      "DiabetesPedigreeFunction": 0.4719,
+      "Age": 33.2409
+    }
+  },
+  "heart": {
+    "condition": "heart",
+    "rows": 303,
+    "features": 13,
+    "positive_cases": 165,
+    "negative_cases": 138,
+    "positive_rate": 0.5446,
+    "feature_means": {
+      "age": 54.3663,
+      "sex": 0.6832,
+      "cp": 0.967,
+      "trestbps": 131.6238,
+      "chol": 246.264,
+      "fbs": 0.1485,
+      "restecg": 0.5281,
+      "thalach": 149.6469,
+      "exang": 0.3267,
+      "oldpeak": 1.0396,
+      "slope": 1.3993,
+      "ca": 0.7294,
+      "thal": 2.3135
+    }
+  },
+  "parkinsons": {
+    "condition": "parkinsons",
+    "rows": 195,
+    "features": 22,
+    "positive_cases": 147,
+    "negative_cases": 48,
+    "positive_rate": 0.7538,
+    "feature_means": {
+      "MDVP:Fo(Hz)": 154.2286,
+      "MDVP:Fhi(Hz)": 197.1049,
+      "MDVP:Flo(Hz)": 116.3246,
+      "MDVP:Jitter(%)": 0.0062,
+      "MDVP:Jitter(Abs)": 0.0,
+      "MDVP:RAP": 0.0033,
+      "MDVP:PPQ": 0.0034,
+      "Jitter:DDP": 0.0099,
+      "MDVP:Shimmer": 0.0297,
+      "MDVP:Shimmer(dB)": 0.2823,
+      "Shimmer:APQ3": 0.0157,
+      "Shimmer:APQ5": 0.0179,
+      "MDVP:APQ": 0.0241,
+      "Shimmer:DDA": 0.047,
+      "NHR": 0.0248,
+      "HNR": 21.886,
+      "RPDE": 0.4985,
+      "DFA": 0.7181,
+      "spread1": -5.6844,
+      "spread2": 0.2265,
+      "D2": 2.3818,
+      "PPE": 0.2066
+    }
+  }
+}
