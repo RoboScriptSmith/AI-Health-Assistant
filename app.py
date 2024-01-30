@@ -84,7 +84,7 @@ def main() -> None:
             render_result(service.predict("heart", payload))
 
     elif selected == "Parkinsons Prediction":
-        st.title("Parkinson's Voice Screening")
+        st.title("Parkinson's Disease Risk Screening")
         cols = st.columns(4)
         payload = {}
         for idx, feat in enumerate(PARKINSONS_FEATURES):
