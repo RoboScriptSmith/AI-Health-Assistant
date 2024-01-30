@@ -67,7 +67,7 @@ def main() -> None:
             render_result(service.predict("diabetes", payload))
 
     elif selected == "Heart Disease Prediction":
-        st.title("Heart Disease Screening")
+        st.title("Heart Disease Risk Screening")
         cols = st.columns(3)
         payload = {}
         defaults = {
