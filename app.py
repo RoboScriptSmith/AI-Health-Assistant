@@ -18,12 +18,12 @@ def render_result(res: dict) -> None:
         f"{label_txt} | Probability: {res['probability']*100:.1f}% | Tier: {res['risk_tier'].upper()}"
     )
     if res["risk_factors"]:
-        st.info("Notable Biometrics: " + "; ".join(res["risk_factors"]))
+        st.info("Key Signals: " + "; ".join(res["risk_factors"]))
     st.caption(res["disclaimer"])
 
 
 def main() -> None:
-    st.set_page_config(page_title="Health Assistant", layout="wide", page_icon="🧑‍⚕️")
+    st.set_page_config(page_title="AI Health Assistant", layout="wide", page_icon="🧑‍⚕️")
     service = get_service()
 
     with st.sidebar:
