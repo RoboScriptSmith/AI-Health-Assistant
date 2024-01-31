@@ -18,7 +18,7 @@ def render_result(res: dict) -> None:
         f"{label_txt} | Probability: {res['probability']*100:.1f}% | Tier: {res['risk_tier'].upper()}"
     )
     if res["risk_factors"]:
-        st.info("Key Signals: " + "; ".join(res["risk_factors"]))
+        st.info("Notable Biometrics: " + "; ".join(res["risk_factors"]))
     st.caption(res["disclaimer"])
 
 
@@ -84,7 +84,7 @@ def main() -> None:
             render_result(service.predict("heart", payload))
 
     elif selected == "Parkinsons Prediction":
-        st.title("Parkinson's Disease Risk Screening")
+        st.title("Parkinson's Voice Screening")
         cols = st.columns(4)
         payload = {}
         for idx, feat in enumerate(PARKINSONS_FEATURES):
