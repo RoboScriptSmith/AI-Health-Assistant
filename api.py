@@ -15,7 +15,7 @@ from src.health_assistant.service import HealthAssistantService
 
 app = FastAPI(
     title="AI Health Assistant API",
-    version="0.9.2",
+    version="0.9.3",
     description="Multiple disease screening REST API for Diabetes, Heart Disease, and Parkinson's.",
 )
 app.add_middleware(
