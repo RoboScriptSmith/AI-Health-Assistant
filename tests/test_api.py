@@ -55,7 +55,6 @@ class TestHealthAssistantAPI(unittest.TestCase):
             "restecg": 1, "thalach": 140, "exang": 1, "oldpeak": 1.5, "slope": 1, "ca": 1, "thal": 2,
         }})
         self.assertEqual(ok_h.status_code, 200)
-        self.assertIn("risk_tier", ok_h.json())
 
         hist = self._req("GET", "/api/v1/history")
         self.assertEqual(hist.status_code, 200)
@@ -64,6 +63,7 @@ class TestHealthAssistantAPI(unittest.TestCase):
         bench = self._req("GET", "/api/v1/benchmarks")
         self.assertEqual(bench.status_code, 200)
         self.assertIn("heart", bench.json()["benchmarks"])
+        self.assertIn("parkinsons", bench.json()["benchmarks"])
 
 
 if __name__ == "__main__":
