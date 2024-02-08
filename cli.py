@@ -18,7 +18,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     sub.add_parser("evaluate", help="Evaluate classifiers on stratified splits")
     pred = sub.add_parser("predict", help="Predict risk from a JSON payload file or inline JSON")
     pred.add_argument("--condition", choices=sorted(CONDITION_METADATA.keys()), required=True)
-    pred.add_argument("--input-json", required=True, help="JSON string or path to .json file")
+    pred.add_argument("--input-json", required=True, help="Inline JSON payload or path to a JSON file")
 
     args = parser.parse_args(argv)
     cfg = get_config()
