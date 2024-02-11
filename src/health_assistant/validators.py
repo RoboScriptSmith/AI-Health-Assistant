@@ -13,6 +13,16 @@ from src.health_assistant.config import (
 from src.health_assistant.exceptions import InvalidClinicalInputError
 
 
+def _to_finite_float(field: str, raw: object) -> float:
+    try:
+        value = float(raw)
+    except (TypeError, ValueError) as exc:
+        raise InvalidClinicalInputError(f"Metric '{field}' must be numeric.") from exc
+    if not math.isfinite(value):
+        raise InvalidClinicalInputError(f"Metric '{field}' must be finite.")
+    return value
+
+
 def _validate_against_schema(
     payload: Mapping[str, object],
     ordered_fields: tuple[str, ...],
@@ -24,12 +34,7 @@ def _validate_against_schema(
     for field in ordered_fields:
         if field not in payload:
             raise InvalidClinicalInputError(f"Missing required metric: '{field}'.")
-        try:
-            value = float(payload[field])
-        except (TypeError, ValueError) as exc:
-            raise InvalidClinicalInputError(f"Metric '{field}' must be numeric.") from exc
-        if not math.isfinite(value):
-            raise InvalidClinicalInputError(f"Metric '{field}' must be finite.")
+        value = _to_finite_float(field, payload[field])
         low, high = bounds[field]
         if value < low or value > high:
             raise InvalidClinicalInputError(
