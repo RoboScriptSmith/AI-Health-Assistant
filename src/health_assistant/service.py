@@ -28,7 +28,7 @@ class HealthAssistantService:
         tier = classify_risk_tier(prob)
         from src.health_assistant.config import CONDITION_METADATA
         ordered = CONDITION_METADATA[key]["features"]
-        highlights = summarize_risk_factors(key, dict(zip(ordered, vector)))
+        highlights = list(dict.fromkeys(summarize_risk_factors(key, dict(zip(ordered, vector)))))
 
         if self.store is not None:
             self.store.record(key, label, prob, tier, backend)
