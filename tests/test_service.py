@@ -51,6 +51,7 @@ class TestHealthAssistantService(unittest.TestCase):
             },
         )
         self.assertGreater(high["probability"], low["probability"])
+        self.assertIn(high["risk_tier"], ("moderate", "high"))
 
 
 if __name__ == "__main__":
