@@ -8,7 +8,7 @@ class TestEvaluator(unittest.TestCase):
         report = evaluate_all()
         self.assertEqual(set(report.keys()), {"diabetes", "heart", "parkinsons"})
         for cond, metrics in report.items():
-            self.assertGreaterEqual(metrics["accuracy"], 0.70, msg=f"{cond} accuracy too low")
+            self.assertGreaterEqual(metrics["accuracy"], 0.72, msg=f"{cond} accuracy too low")
             self.assertGreaterEqual(metrics["f1"], 0.55, msg=f"{cond} f1 too low")
 
 
