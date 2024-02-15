@@ -22,3 +22,6 @@ python cli.py datasets
 python cli.py evaluate
 python -m unittest discover -s tests -v
 ```
+
+---
+Release Version: `1.0.0`
