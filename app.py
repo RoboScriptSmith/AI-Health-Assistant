@@ -23,7 +23,7 @@ def render_result(res: dict) -> None:
 
 
 def main() -> None:
-    st.set_page_config(page_title="AI Health Assistant", layout="wide", page_icon="🧑‍⚕️")
+    st.set_page_config(page_title="Health Assistant", layout="wide", page_icon="🧑‍⚕️")
     service = get_service()
 
     with st.sidebar:
@@ -96,3 +96,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# End of Streamlit application
